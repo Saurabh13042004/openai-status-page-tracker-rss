@@ -1,0 +1,89 @@
+OpenAI Status Page Tracker
+=============================
+
+A production-ready event-driven status monitoring system that efficiently tracks
+OpenAI's status page updates using RSS/Atom feeds.
+
+✓ Scalable to 100+ status pages
+✓ Minimal resource usage
+✓ Efficient HTTP conditional requests
+✓ State-based duplicate prevention
+✓ Continuous monitoring support
+
+QUICK START
+===========
+
+1. Install dependencies:
+   pip install -r requirements.txt
+
+2. Run one-time check:
+   python main.py
+
+3. Run continuous monitoring:
+   python main.py --continuous
+
+4. Monitor multiple providers:
+   python main.py --continuous --anthropic --github
+
+DOCUMENTATION
+==============
+
+- QUICKSTART.md      → Quick reference and examples
+- README.md          → Detailed documentation and API reference
+- IMPLEMENTATION.md  → Architecture details and production deployment
+- main.py            → Single-file application (350 lines)
+
+FEATURES
+========
+
+✓ Automatic incident detection
+✓ Efficient HTTP caching (ETag, Last-Modified)
+✓ State persistence (JSON files)
+✓ Multi-provider support
+✓ Configurable polling intervals
+✓ Console logging
+✓ Graceful shutdown (Ctrl+C)
+
+HOW IT WORKS
+============
+
+1. Fetches RSS feed from status.openai.com/feed.rss
+2. Uses HTTP 304 caching when no changes
+3. Persists seen incidents to prevent duplicates
+4. Reports new/updated incidents to console
+5. Supports continuous monitoring
+
+EXAMPLE OUTPUT
+==============
+
+$ python main.py
+[+] Added monitor: OpenAI
+Checking for status updates...
+
+Found 2 update(s):
+
+[OpenAI]
+[Wed, 26 Nov 2025 17:27:42 GMT] Incident: ChatGPT errors
+  Status: Investigating
+  Affected Services: Conversations
+  Link: https://status.openai.com/incidents/01KB0K9TRYPCZ71J2PRSAXR1G2
+
+REQUIREMENTS
+============
+
+- Python 3.10+
+- feedparser >= 6.0.11
+- requests >= 2.31.0
+
+ARCHITECTURE
+============
+
+RSS Feed → HTTP Caching → State Tracking → Event Detection → Console Output
+
+Benefits:
+- Efficient: HTTP 304 responses (≈1KB) when no changes
+- Scalable: Handles 100+ providers without performance issues
+- Simple: Single file, minimal dependencies
+- Persistent: Tracks incidents across restarts
+
+For complete documentation, see README.md
